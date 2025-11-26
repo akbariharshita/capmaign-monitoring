@@ -9,12 +9,24 @@ const client = axios.create({
   },
 });
 
-export default client;
-
 client.interceptors.response.use(
   (res) => res,
   (error) => {
     console.error("API Error:", error);
+
+    if (error.response) {
+      if (typeof window !== "undefined") {
+        window.location.href = "/error";
+      }
+    }
+    else if (error.request) {
+      if (typeof window !== "undefined") {
+        window.location.href = "/error";
+      }
+    }
+
     return Promise.reject(error);
   }
 );
+
+export default client;

@@ -20,9 +20,4 @@ export const campaignService = {
     const response = await client.get(`/campaigns/${id}/insights`);
     return response.data;
   },
-
-  getCampaignsInsightsStreamById: async (id: string): Promise<any> => {
-    const response = await client.get(`/campaigns/${id}/insights/stream`);
-    return response.data;
-  },
 };

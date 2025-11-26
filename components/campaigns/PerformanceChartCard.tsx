@@ -2,13 +2,11 @@ import BarChartCard from "../charts/BarChartCard";
 
 const PERFORMANCE_COLORS = ["#4c1d95", "#8b5cf6"];
 
-// 1️⃣ Define insight type
 export type PerformanceInsights = {
   ctr: number;
   conversion_rate: number;
 };
 
-// 2️⃣ Add prop type to the component
 type PerformanceChartCardProps = {
   insights: PerformanceInsights;
 };

@@ -5,7 +5,7 @@ interface CustomCardProps {
   subtitle?: string;
   value?: string | number;
   icon?: React.ElementType;
-  children?: React.ReactNode;
+  color?: string;
 }
 
 export default function CustomCard({
@@ -13,7 +13,7 @@ export default function CustomCard({
   subtitle,
   value,
   icon: Icon,
-  children,
+  color,
 }: CustomCardProps) {
   return (
     <Card className="mb-4">
@@ -22,17 +22,26 @@ export default function CustomCard({
           <CardTitle className="text-sm font-medium text-muted-foreground">
             {title}
           </CardTitle>
+
           {subtitle && (
             <p className="text-xs text-muted-foreground mt-1">{subtitle}</p>
           )}
         </div>
 
-        {Icon && <Icon className="h-4 w-4 text-muted-foreground" />}
+        {Icon && (
+          <div
+            className="p-2 rounded-lg flex items-center justify-center"
+            style={{
+              backgroundColor: `${color}20`,
+            }}
+          >
+            <Icon className="h-5 w-5" style={{ color }} />
+          </div>
+        )}
       </CardHeader>
 
       <CardContent>
         {value && <div className="text-2xl font-bold">{value}</div>}
-        {children}
       </CardContent>
     </Card>
   );

@@ -6,7 +6,12 @@ import {
   DollarSign,
   Activity,
   TrendingUp,
+  Layers,
+  Rocket,
+  PauseCircle,
+  CheckCircle2,
 } from "lucide-react";
+
 import CustomCard from "../cards/CustomCard";
 
 interface StatsGridProps {
@@ -26,39 +31,41 @@ interface StatsGridProps {
 }
 
 export default function StatsGrid({ insights }: StatsGridProps) {
-  const primaryStats = [
+  const stats = [
     {
       label: "Total Impressions",
       value: insights.total_impressions.toLocaleString(),
       subtitle: "Across all campaigns",
       icon: Eye,
+      iconColor: "#1E90FF",
     },
     {
       label: "Total Clicks",
       value: insights.total_clicks.toLocaleString(),
       subtitle: `${insights.avg_ctr.toFixed(2)}% avg CTR`,
       icon: MousePointerClick,
+      iconColor: "#00C853",
     },
     {
       label: "Total Conversions",
       value: insights.total_conversions.toLocaleString(),
       subtitle: `${insights.avg_conversion_rate.toFixed(2)}% conversion rate`,
       icon: Target,
+      iconColor: "#9C27B0",
     },
     {
       label: "Total Spend",
       value: `$${insights.total_spend.toLocaleString()}`,
       subtitle: `$${insights.avg_cpc.toFixed(2)} avg CPC`,
       icon: DollarSign,
+      iconColor: "#FF6D00",
     },
-  ];
-
-  const secondaryStats = [
     {
       label: "Total Campaigns",
       value: insights.total_campaigns,
       subtitle: `${insights.active_campaigns} active`,
-      icon: Activity,
+      icon: Layers,
+      iconColor: "#546E7A",
     },
     {
       label: "Active Campaigns",
@@ -67,7 +74,8 @@ export default function StatsGrid({ insights }: StatsGridProps) {
         (insights.active_campaigns / insights.total_campaigns) *
         100
       ).toFixed(0)}% of total`,
-      icon: TrendingUp,
+      icon: Rocket,
+      iconColor: "#008000",
     },
     {
       label: "Paused Campaigns",
@@ -76,7 +84,8 @@ export default function StatsGrid({ insights }: StatsGridProps) {
         (insights.paused_campaigns / insights.total_campaigns) *
         100
       ).toFixed(0)}% of total`,
-      icon: Activity,
+      icon: PauseCircle,
+      iconColor: "#FBC02D",
     },
     {
       label: "Completed",
@@ -85,35 +94,23 @@ export default function StatsGrid({ insights }: StatsGridProps) {
         (insights.completed_campaigns / insights.total_campaigns) *
         100
       ).toFixed(0)}% of total`,
-      icon: Activity,
+      icon: CheckCircle2,
+      iconColor: "#8E24AA",
     },
   ];
 
   return (
-    <>
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
-        {primaryStats.map((item, index) => (
-          <CustomCard
-            key={index}
-            title={item.label}
-            subtitle={item.subtitle}
-            value={item.value}
-            icon={item.icon}
-          />
-        ))}
-      </div>
-
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
-        {secondaryStats.map((item, index) => (
-          <CustomCard
-            key={index}
-            title={item.label}
-            subtitle={item.subtitle}
-            value={item.value}
-            icon={item.icon}
-          />
-        ))}
-      </div>
-    </>
+    <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4 mb-8">
+      {stats.map((item, index) => (
+        <CustomCard
+          key={index}
+          title={item.label}
+          subtitle={item.subtitle}
+          value={item.value}
+          icon={item.icon}
+          color={item.iconColor}
+        />
+      ))}
+    </div>
   );
 }
